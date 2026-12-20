@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free TikTok, Reels & YouTube Shorts 9:16 Safe Zone Checker, Script Timer, and Viral Hook Generator. 100% local in your browser." />
+  <title>AutoShorts Creator Hub — Free Safe Zone Checker & Script Timer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, #1e1b4b, #0f172a 55%, #020617);
+      color: #f8fafc;
+      padding: 28px 16px 40px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Header */
+    header { text-align: center; margin-bottom: 24px; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    header p { color: #94a3b8; margin-top: 8px; font-size: 0.98rem; }
+
+    /* Ad Banner Slot */
+    .ad-slot {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 12px; padding: 12px; text-align: center;
+      color: #64748b; font-size: 0.82rem; margin-bottom: 24px;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid; grid-template-columns: 1fr 350px; gap: 24px; align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Glass Cards */
+    .glass {
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px; padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .glass h2 { font-size: 1.1rem; margin-bottom: 14px; color: #f1f5f9; display: flex; align-items: center; gap: 8px; }
+
+    /* Drop Zone */
+    .drop-zone {
+      border: 2px dashed rgba(99, 102, 241, 0.45);
+      border-radius: 14px; padding: 18px; text-align: center;
+      background: rgba(15, 23, 42, 0.4); transition: 0.2s; cursor: pointer;
+    }
+    .drop-zone.dragover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+    .drop-zone p { font-size: 0.82rem; color: #94a3b8; margin-top: 8px; }
+
+    /* Buttons (Fixed Full Width) */
+    .btn, label.upload-btn {
+      display: block; width: 100%; text-align: center;
+      padding: 13px 18px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      color: #fff; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+    }
+    .btn-upgrade {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #fff; margin-top: 14px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px; font-size: 0.85rem;
+    }
+    .btn:hover, label.upload-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
+    /* Platform Tabs */
+    .platform-tabs { display: flex; gap: 8px; margin: 16px 0 12px; }
+    .tab {
+      flex: 1; padding: 9px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      background: rgba(255,255,255,0.05); color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: 0.15s;
+    }
+    .tab.active { background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #fff; }
+
+    /* Textarea & Stats */
+    textarea, select {
+      width: 100%; border-radius: 12px; padding: 12px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.12);
+      color: #f8fafc; font-size: 0.92rem;
+    }
+    textarea { min-height: 105px; resize: vertical; }
+    .stats {
+      display: flex; justify-content: space-between; margin-top: 10px;
+      padding: 10px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.65);
+      font-size: 0.88rem; color: #38bdf8; font-weight: 600;
+    }
+
+    /* Hook Generator Output */
+    .hook-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.9rem; color: #e2e8f0; min-height: 46px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+
+    /* Promo Card */
+    .promo-card {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(30, 41, 59, 0.65));
+    }
+
+    /* Affiliate Cards */
+    .aff-list { display: grid; gap: 10px; margin-top: 10px; }
+    .aff-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.08);
+      color: #e2e8f0; text-decoration: none; font-size: 0.88rem; transition: 0.15s;
+    }
+    .aff-item:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+    .badge { font-size: 0.72rem; background: rgba(56,189,248,0.18); color: #38bdf8; padding: 4px 10px; border-radius: 99px; font-weight: 600; }
+
+    /* Sticky 9:16 Phone Preview */
+    .sticky-preview { position: sticky; top: 20px; }
+    .phone {
+      width: 100%; aspect-ratio: 9 / 16; background: #020617;
+      border-radius: 30px; border: 7px solid #1e293b; overflow: hidden;
+      position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.55);
+    }
+    .phone video, .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; color: #64748b; font-size: 0.88rem; gap: 8px;
+    }
+    .overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ov-top {
+      height: 11%; background: rgba(239, 68, 68, 0.2);
+      border-bottom: 1px dashed rgba(239, 68, 68, 0.75);
+      font-size: 0.68rem; color: #fecaca; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px;
+    }
+    .ov-middle { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+    .safe-label {
+      font-size: 0.7rem; color: rgba(74, 222, 128, 0.9); font-weight: 700; letter-spacing: 0.5px;
+      border: 1px dashed rgba(74, 222, 128, 0.65); padding: 4px 12px; border-radius: 99px;
+      background: rgba(0,0,0,0.45);
+    }
+    .ov-right {
+      position: absolute; right: 8px; bottom: 10px;
+      display: flex; flex-direction: column; gap: 12px; align-items: center;
+      font-size: 1.15rem; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+    .ov-bottom {
+      height: 22%; background: rgba(239, 68, 68, 0.24);
+      border-top: 1px dashed rgba(239, 68, 68, 0.8);
+      padding: 10px 58px 12px 12px; color: rgba(255,255,255,0.92);
+      font-size: 0.72rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    }
+
+    footer {
+      text-align: center; margin-top: 36px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #64748b; font-size: 0.82rem;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4465286598956441"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4465286598956441"
+     crossorigin="anonymous"></script>
+<!-- 1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4465286598956441"
+     data-ad-slot="3734534631"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <div class="container">
+    <header>
+      <div class="pill">100% Free & Local Browser Tools</div>
+      <h1>AutoShorts Creator Hub</h1>
+      <p>Free TikTok, Reels & YouTube Shorts Safe Zone Checker, Script Timer & Hook Generator</p>
+    </header>
+
+    <!-- Ad Banner Top (Replace with Google AdSense or Adsterra script) -->
+    <div class="ad-slot"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4465286598956441"
+     crossorigin="anonymous"></script>
+<!-- 1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4465286598956441"
+     data-ad-slot="3734534631"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></div>
+
+    <div class="grid">
+      <!-- Left Column -->
+      <div style="display: grid; gap: 20px;">
+
+        <!-- Tool 1: Safe Zone Controls -->
+        <div class="glass">
+          <h2>1. Upload Clip or Screenshot (No Server Upload)</h2>
+          <div class="drop-zone" id="dropZone" onclick="document.getElementById('mediaInput').click()">
+            <input type="file" id="mediaInput" accept="image/*,video/*" hidden />
+            <div class="btn btn-primary" style="pointer-events:none;">📂 Choose Image or 9:16 Video</div>
+            <p>or drag & drop your file right here</p>
+          </div>
+
+          <div class="platform-tabs">
+            <button class="tab active" onclick="setPlatform('TikTok', this)">TikTok</button>
+            <button class="tab" onclick="setPlatform('YouTube Shorts', this)">YT Shorts</button>
+            <button class="tab" onclick="setPlatform('Instagram Reels', this)">IG Reels</button>
+          </div>
+
+          <label style="font-size: 0.85rem; color: #cbd5e1; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="toggleOverlay" checked onchange="updateOverlay()" />
+            Show Red Danger Zones (UI Icons & Caption Overlap)
+          </label>
+        </div>
+
+        <!-- Tool 2: Script Timer -->
+        <div class="glass">
+          <h2>2. Shorts Script Timer (Speaking Speed Estimator)</h2>
+          <textarea id="scriptBox" placeholder="Paste your Shorts/Reels script here to check how many seconds it will take..." oninput="calcTime()"></textarea>
+          <div class="stats">
+            <span id="wordCount">0 words</span>
+            <span id="timeEst">~0s (Normal)</span>
+            <span id="fastEst">~0s (Fast Hook)</span>
+          </div>
+        </div>
+
+        <!-- Tool 3: Viral Hook Generator -->
+        <div class="glass">
+          <h2>3. Viral Hook Generator (Boost Retention)</h2>
+          <div style="display: flex; gap: 10px;">
+            <select id="nicheSelect">
+              <option value="tech">Tech / AI Tools</option>
+              <option value="football">Football / Sports Tactics</option>
+              <option value="general">General Viral / Storytelling</option>
+            </select>
+            <button class="btn btn-secondary" style="width: 140px;" onclick="generateHook()">⚡ New Hook</button>
+          </div>
+          <div class="hook-box">
+            <span id="hookOutput">Click "New Hook" to generate an opening line...</span>
+            <button class="btn btn-secondary" style="width: auto; padding: 6px 12px;" onclick="copyHook()" id="copyBtn">Copy</button>
+          </div>
+        </div>
+
+        <!-- Promo Card (Fixed Button) -->
+        <div class="glass promo-card">
+          <h2>⚡ Automate Your Captions Offline (Windows)</h2>
+          <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.55;">
+            Stop paying $30/month for auto-captions. Use <strong>AutoShorts Studio Pro</strong> (Whisper AI + FFmpeg) to auto-cut silences and burn word-by-word captions locally with zero monthly fees.
+          </p>
+          <a class="btn btn-upgrade" href="https://squed.gumroad.com/l/tvwynm/FIRST10" target="_blank" rel="noopener">
+            🚀 Get AutoShorts Studio Pro (30% OFF — Code: FIRST10)
+          </a>
+        </div>
+
+        <!-- Affiliate Links -->
+        <div class="glass">
+          <h2>🔥 Recommended Creator Tools</h2>
+          <div class="aff-list">
+            <a class="aff-item" href="https://elevenlabs.io/" target="_blank" rel="noopener">
+              <span><strong>ElevenLabs AI</strong> — Viral Realistic Voiceovers</span>
+              <span class="badge">AI Voice</span>
+            </a>
+            <a class="aff-item" href="https://vidiq.com/" target="_blank" rel="noopener">
+              <span><strong>vidIQ</strong> — Grow YouTube Shorts Faster</span>
+              <span class="badge">SEO Tool</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky 9:16 Preview -->
+      <div class="glass sticky-preview" style="padding: 16px;">
+        <h2 id="previewTitle" style="justify-content: center; font-size: 0.95rem;">TikTok 9:16 Safe Zone</h2>
+        <div class="phone">
+          <div class="placeholder" id="placeholder">
+            <span style="font-size: 2rem;">📱</span>
+            <span>Upload a screenshot or 9:16 video on the left to preview the safe zone.</span>
+          </div>
+          <img id="previewImg" style="display:none;" alt="preview" />
+          <video id="previewVid" style="display:none;" controls loop muted playsinline></video>
+          <div class="overlay" id="overlay">
+            <div class="ov-top" id="ovTop">Top UI (Search / Following)</div>
+            <div class="ov-middle">
+              <span class="safe-label">SAFE FOR CAPTIONS</span>
+              <div class="ov-right">
+                <span>👤</span><span>❤️</span><span>💬</span><span>🔖</span><span>↗️</span>
+              </div>
+            </div>
+            <div class="ov-bottom" id="ovBottom">
+              <strong>@autoshorts.pro</strong>
+              <span>Caption, title & hashtags cover this red zone...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 AutoShorts Studio · Files stay 100% on your device ·
+      <a href="https://squed.gumroad.com/l/tvwynm/FIRST10" target="_blank" rel="noopener">Get AutoShorts Studio Pro</a>
+    </footer>
+  </div>
+
+  <script>
+    const mediaInput = document.getElementById('mediaInput');
+    const dropZone = document.getElementById('dropZone');
+    const previewImg = document.getElementById('previewImg');
+    const previewVid = document.getElementById('previewVid');
+    const placeholder = document.getElementById('placeholder');
+    const overlay = document.getElementById('overlay');
+
+    function handleFile(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      placeholder.style.display = 'none';
+      if (file.type.startsWith('video/')) {
+        previewImg.style.display = 'none';
+        previewVid.src = url;
+        previewVid.style.display = 'block';
+        previewVid.play();
+      } else {
+        previewVid.style.display = 'none';
+        previewVid.pause();
+        previewImg.src = url;
+        previewImg.style.display = 'block';
+      }
+    }
+
+    mediaInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    function setPlatform(name, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('previewTitle').textContent = `${name} 9:16 Safe Zone`;
+      const top = document.getElementById('ovTop');
+      const bot = document.getElementById('ovBottom');
+      if (name === 'YouTube Shorts') { top.style.height = '10%'; bot.style.height = '20%'; }
+      else if (name === 'Instagram Reels') { top.style.height = '12%'; bot.style.height = '24%'; }
+      else { top.style.height = '11%'; bot.style.height = '22%'; }
+    }
+
+    function updateOverlay() {
+      overlay.style.display = document.getElementById('toggleOverlay').checked ? 'flex' : 'none';
+    }
+
+    function calcTime() {
+      const text = document.getElementById('scriptBox').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('wordCount').textContent = `${words} words`;
+      document.getElementById('timeEst').textContent = `~${Math.round((words / 150) * 60)}s (Normal)`;
+      document.getElementById('fastEst').textContent = `~${Math.round((words / 185) * 60)}s (Fast Hook)`;
+    }
+
+    const hooks = {
+      tech: [
+        "I coded a local AI tool that replaces a $30/month subscription.",
+        "Stop editing Shorts manually—this Python trick does it in 10 seconds.",
+        "Nobody talks about this free offline workflow for video creators."
+      ],
+      football: [
+        "Nobody noticed what happened 3 seconds before this goal.",
+        "One single pass completely broke their entire high press.",
+        "Here is why managers still can't stop this tactical triangle."
+      ],
+      general: [
+        "90% of creators make this exact mistake in the first 3 seconds.",
+        "I tested this for 7 days and the retention jumped instantly.",
+        "If you're starting from zero today, do this before posting."
+      ]
+    };
+
+    function generateHook() {
+      const niche = document.getElementById('nicheSelect').value;
+      const list = hooks[niche];
+      document.getElementById('hookOutput').textContent = list[Math.floor(Math.random() * list.length)];
+    }
+
+    function copyHook() {
+      const text = document.getElementById('hookOutput').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    }
+  </script>
+</body>
+</html>
